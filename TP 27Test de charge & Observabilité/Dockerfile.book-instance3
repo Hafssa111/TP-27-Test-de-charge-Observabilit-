@@ -1,0 +1,15 @@
+FROM openjdk:17-jdk-slim
+
+WORKDIR /app
+
+COPY book-service/pom.xml .
+COPY book-service/src ./src
+
+RUN apt-get update && apt-get install -y curl && \
+    ./mvnw package -DskipTests
+
+COPY book-service/target/*.jar app.jar
+
+EXPOSE 8084
+
+ENTRYPOINT ["java", "-jar", "app.jar", "--spring.profiles.active=instance3"]

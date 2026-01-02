@@ -1,0 +1,15 @@
+FROM openjdk:17-jdk-slim
+
+WORKDIR /app
+
+COPY pricing-service/pom.xml .
+COPY pricing-service/src ./src
+
+RUN apt-get update && apt-get install -y curl && \
+    ./mvnw package -DskipTests
+
+COPY pricing-service/target/*.jar app.jar
+
+EXPOSE 8082
+
+ENTRYPOINT ["java", "-jar", "app.jar"]
